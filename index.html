@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moonlit Destiny — Happy Birthday</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+<!-- Google Fonts: Cinzel & Cormorant Garamond -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- External Libraries (GSAP & Canvas Confetti) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- Fullscreen Particle Background Canvas -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Ambient Sky Elements -->
+  <div id="moon" class="moon-element"></div>
+  <div id="whiteFlash" class="flash-overlay"></div>
+
+  <!-- Audio Controls -->
+  <audio id="bgMusic" loop src="music/intro.mp3"></audio>
+
+  <!-- Main Scene Container -->
+  <main class="app-container">
+
+  <!-- Scene 1: Start & Loader Screen -->
+    <section id="scene1" class="scene active">
+      <div id="startOverlay">
+        <button id="startExperienceBtn" class="glass-btn">Tap to Begin ✨</button>
+      </div>
+
+      <div id="loaderBox" class="loader-box hide">
+        <div class="loader-bar-bg">
+          <div id="progressBar" class="loader-bar-fill"></div>
+        </div>
+        <p id="loaderPercent" class="loader-text">0%</p>
+      </div>
+
+      <div id="introQuote" class="quote-card hide">
+        <p class="quote-text">"Some stories are written in books. Some among the stars. Ours began the day we met."</p>
+        <button id="introNextBtn" class="glass-btn small-btn" style="margin-top: 25px;">Next</button>
+        <div class="wedding-img-wrapper">
+          <img src="assets/wedding.png" alt="Wedding" class="wedding-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 2: Unmei (Destiny Reveal) -->
+    <section id="scene2" class="scene hide">
+      <div class="kanji-wrapper">
+        <h1 class="kanji-title">運命</h1>
+        <p class="kanji-subtitle">Unmei • Destiny</p>
+      </div>
+      <button id="beginBtn" class="glass-btn">Begin the Journey</button>
+    </section>
+
+    <!-- Scene 3: Shrine Entrance -->
+    <section id="scene3" class="scene hide">
+      <div class="shrine-frame">
+        <div class="torii-gate">⛩️</div>
+        <div class="lanterns-container">
+          <span class="lantern left">🏮</span>
+          <span class="lantern right">🏮</span>
+        </div>
+        <h2 class="scene-heading">The Sacred Shrine Gate</h2>
+        <p class="scene-sub">Step through into the realm of memories...</p>
+        <button id="enterShrineBtn" class="glass-btn">Enter Shrine</button>
+      </div>
+    </section>
+
+    <!-- Scene 4: Fox Spirit Dialogue -->
+    <section id="scene4" class="scene hide">
+      <div class="vn-container">
+        <img src="icons/fox.png" alt="Tomoe" class="tomoe-overlay">
+        <div class="dialogue-box glass-panel">
+          <h3 class="speaker-name">Tomoe</h3>
+          <p id="typewriterText" class="dialogue-text"></p>
+          <button id="nextDialogueBtn" class="glass-btn small-btn hide">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 5: Magical Countdown -->
+    <section id="scene5" class="scene hide">
+      <div class="magic-circle"></div>
+      <div class="countdown-wrap">
+        <span id="countdownNumber" class="countdown-num">10</span>
+        <p class="countdown-label">Preparing the Magic...</p>
+      </div>
+    </section>
+
+    <!-- Scene 6: Birthday Celebration & Cake -->
+    <section id="scene6" class="scene hide">
+      
+      <!-- Celebration Content Box -->
+      <div class="celebration-box">
+        <h1 class="birthday-title">Happy Birthday My Beautiful Wifey</h1>
+        <div class="cake-container">
+          <div class="candle-flame">✨</div>
+          <div class="cake-layer top">🎂</div>
+        </div>
+        <p class="wish-text">May your year be as bright and magical as the stars above.</p>
+        <button id="toGalleryBtn" class="glass-btn">Continue Our Story</button>
+      </div>
+
+      <!-- OUTSIDE the box so photos float full-screen -->
+      <div id="floatingPhotosContainer"></div>
+
+    </section>
+
+   <!-- Scene 7: 3D Merry-Go-Round Carousel -->
+    <section id="scene7" class="scene hide">
+      <h1 class="gallery-title">TREASURED MEMORIES</h1>
+
+      <!-- Carousel Container -->
+      <div class="carousel-stage">
+        <div id="carouselRing" class="carousel-ring">
+          
+          <!-- Tile 1: p1.png -->
+          <div class="carousel-card" style="--i: 0;">
+            <img src="assets/p1.png" alt="Memory 1" class="card-img" />
+            <div class="card-overlay">
+              <p class="overlay-msg">sb kuch bs ek parking se start hua tha hena aur aaj 4 saal ho rhe hai, sath rehte hue batao woh clg pr apki jupiter baithke baat krna aur sari cheeze inni sarii memories hee hee✨</p>
+            </div>
+            <span class="card-label">First Chapter</span>
+          </div>
+
+          <!-- Tile 2: p2.png -->
+          <div class="carousel-card" style="--i: 1;">
+            <img src="assets/p2.png" alt="Memory 2" class="card-img" />
+            <div class="card-overlay">
+              <p class="overlay-msg"> aapko yaad hai ji woh sari selfie pyyari pyarii hee he maja aai poore clg time pr hena ji muwahhhhhhh❤️</p>
+            </div>
+            <span class="card-label">selfies</span>
+          </div>
+
+          <!-- Tile 3: p3.png -->
+          <div class="carousel-card" style="--i: 2;">
+            <img src="assets/p3.png" alt="Memory 3" class="card-img" />
+            <div class="card-overlay">
+              <p class="overlay-msg">aur fir woh sb aapke sath baithkr lunch krna ek dusre ko khilana kinni kinni pyyari clg memories hena hum kbhi clg se expect hi nhi kiya tha ye🌸</p>
+            </div>
+            <span class="card-label">Endless Smiles</span>
+          </div>
+
+          <!-- Tile 4: p10.png -->
+          <div class="carousel-card" style="--i: 3;">
+            <img src="assets/p10.png" alt="Memory 4" class="card-img" />
+            <div class="card-overlay">
+              <p class="overlay-msg">iske baare mien toh bolne ki bhi zaroorat nhi hai hena woh first k toh ufff i cant believe ki miene himmat ke sath woh step liya hee hee baki himmat toh nhi thi💫</p>
+            </div>
+            <span class="card-label">pucchii</span>
+          </div>
+
+          <!-- Tile 5: p11.png -->
+          <div class="carousel-card" style="--i: 4;">
+            <img src="assets/p11.png" alt="Memory 5" class="card-img" />
+            <div class="card-overlay">
+              <p class="overlay-msg">yaad hai ji aapko hm hm ji woh pehla hand holding hm hm aur aapka sharmana hayeeee🌙</p>
+            </div>
+            <span class="card-label">Secret relationship</span>
+          </div>
+
+          <!-- Tile 6: p12.png -->
+          <div class="carousel-card" style="--i: 5;">
+            <img src="assets/p12.png" alt="Memory 6" class="card-img" />
+            <div class="card-overlay">
+              <p class="overlay-msg">aur ye pyyaraa sa hug omgg kya hi bole bs ek gana yaad ki aaj se teri sari galiyan meri ho gai aaj se tera ghr mera ho gaya hayeeeee💖</p>
+            </div>
+            <span class="card-label">Forever & Always</span>
+          </div>
+
+        </div>
+      </div>
+
+      <button id="toLetterBtn" class="glass-btn">READ MY HEART</button>
+    </section>
+  <!-- Scene 8: Love Letter -->
+    <section id="scene8" class="scene hide">
+      <div class="letter-paper glass-panel">
+        <h2 class="letter-heading">To My Dearest,</h2>
+        <div id="letterBody" class="letter-content"></div>
+        <p class="letter-signature">Forever & Always Yours ❤️</p>
+        <button id="toEndingBtn" class="glass-btn">LOOK UP AT THE STARS</button>
+      </div>
+    </section>
+
+    <!-- SCENE 8.5: Clean, Video-Only Scene -->
+    <section id="scene8_5" class="scene hide">
+      <div class="video-container">
+        <video id="tomoeVideo" src="assets/tomoe.mp4" playsinline controls></video>
+      </div>
+      <button id="videoNextBtn" class="glass-btn small-btn" style="margin-top: 20px;">
+        Next ✨
+      </button>
+    </section>
+
+    <!-- SCENE 9: Clean, Final Ending Text-Card Only (Duplicate removed) -->
+    <section id="scene9" class="scene hide">
+      <div id="endingCard" class="ending-card">
+        <h1 class="ending-title">IN EVERY LIFETIME...</h1>
+        <p class="ending-body">
+          In every universe...<br>
+          I want you januuuu...<br>
+          I only choose you....<br>
+          cauz you are my best choice...<br>
+          Happy Birthday Wifeyy 🫶...
+        </p>
+        <button id="replayBtn" class="glass-btn small-btn">RELIVE THE JOURNEY</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

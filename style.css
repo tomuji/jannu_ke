@@ -1,0 +1,681 @@
+:root {
+  --pastel-pink: #FFD6E8;
+  --moon-cream: #FFF6D6;
+  --lavender: #9D7BFF;
+  --lavender-light: #D4B5FF;
+  --soft-gold: #FFE88C;
+  --sky-blue: #AEEBFF;
+  --night-deep: #04070F;
+  --night-sky: #0D1326;
+  --white: #FFFFFF;
+  --font-heading: 'Cinzel', serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-cursive: 'Great Vibes', cursive;
+  --font-formal: 'Cormorant Garamond', serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--night-deep);
+  font-family: var(--font-body);
+  color: var(--white);
+}
+
+/* Sky Canvas */
+#skyCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Background Moon */
+.moon-element {
+  position: fixed;
+  top: 10%;
+  right: 12%;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--moon-cream), var(--soft-gold));
+  box-shadow: 0 0 40px rgba(255, 246, 214, 0.6), 0 0 80px rgba(255, 232, 140, 0.3);
+  z-index: 2;
+  transition: transform 1.5s ease-in-out, opacity 1s ease;
+}
+
+/* Flash Overlay */
+.flash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--white);
+  opacity: 0;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* Container & Scenes */
+.app-container {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.scene {
+  position: absolute;
+  width: 90%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hide {
+  display: none !important;
+}
+
+/* Glassmorphism Styling */
+.glass-panel {
+  background: rgba(13, 19, 38, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 181, 255, 0.25);
+  border-radius: 16px;
+  padding: 30px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.glass-btn {
+  background: rgba(157, 123, 255, 0.2);
+  border: 1px solid var(--lavender-light);
+  color: var(--moon-cream);
+  padding: 12px 32px;
+  border-radius: 30px;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  margin-top: 20px;
+  backdrop-filter: blur(5px);
+  transition: all 0.3s ease;
+}
+
+.glass-btn:hover {
+  background: rgba(157, 123, 255, 0.5);
+  box-shadow: 0 0 15px var(--lavender);
+  transform: translateY(-2px);
+}
+
+.small-btn {
+  padding: 8px 20px;
+  font-size: 0.9rem;
+}
+
+/* Scene 1: Loader */
+.loader-box {
+  width: 300px;
+}
+
+.loader-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.loader-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--pastel-pink), var(--lavender));
+  transition: width 0.1s linear;
+}
+
+.loader-text {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--lavender-light);
+}
+
+.quote-card {
+  font-family: var(--font-formal);
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--moon-cream);
+  line-height: 1.6;
+}
+
+
+/* Expanded Wedding Image Covering Bottom Area */
+.wedding-img-wrapper {
+  margin-top: 25px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wedding-img {
+  width: 90vw;
+  max-width: 650px; /* Expands to fill the lower area naturally */
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 214, 232, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 214, 232, 0.3);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.wedding-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6), 0 0 35px rgba(255, 214, 232, 0.5);
+}
+/* Scene 2: Unmei */
+.kanji-title {
+  font-family: var(--font-heading);
+  font-size: 5rem;
+  color: var(--pastel-pink);
+  text-shadow: 0 0 20px var(--lavender);
+}
+
+.kanji-subtitle {
+  font-size: 1.2rem;
+  letter-spacing: 4px;
+  color: var(--soft-gold);
+  margin-bottom: 20px;
+}
+
+/* Scene 3: Shrine */
+.torii-gate {
+  font-size: 5rem;
+  margin-bottom: 10px;
+}
+
+.lanterns-container {
+  display: flex;
+  justify-content: space-between;
+  width: 200px;
+  margin: 0 auto 15px auto;
+  font-size: 2rem;
+}
+
+.scene-heading {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--soft-gold);
+}
+
+.scene-sub {
+  color: var(--lavender-light);
+  margin-top: 5px;
+}
+
+/* Scene 4: Large Independent Visual Novel Portrait */
+.vn-container {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  margin: 0 auto;
+  padding-top: 260px; /* Expands top space so a large Tomoe image fits freely */
+}
+
+.tomoe-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 380px; /* Significantly bigger width */
+  height: auto; /* Maintains natural artwork aspect ratio without cropping */
+  z-index: 5;
+  filter: drop-shadow(0 5px 20px rgba(255, 232, 140, 0.35)) drop-shadow(0 0 35px rgba(157, 123, 255, 0.25));
+  pointer-events: none;
+}
+
+.vn-container .dialogue-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  text-align: left;
+  padding: 30px;
+}
+/* Scene 5: Countdown */
+.magic-circle {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border: 2px dashed var(--lavender);
+  border-radius: 50%;
+  animation: spinCircle 10s linear infinite;
+}
+
+@keyframes spinCircle {
+  to { transform: rotate(360deg); }
+}
+
+.countdown-num {
+  font-family: var(--font-heading);
+  font-size: 6rem;
+  color: var(--pastel-pink);
+  text-shadow: 0 0 25px var(--soft-gold);
+}
+
+.countdown-label {
+  margin-top: 10px;
+  letter-spacing: 2px;
+  color: var(--sky-blue);
+}
+
+/* Scene 6: Celebration */
+.birthday-title {
+  font-family: var(--font-cursive);
+  font-size: 3.2rem;
+  color: var(--soft-gold);
+  text-shadow: 0 0 15px var(--pastel-pink);
+}
+
+.cake-container {
+  font-size: 5rem;
+  margin: 15px 0;
+  position: relative;
+}
+
+.candle-flame {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.8rem;
+  animation: flicker 0.8s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 0.7; transform: translateX(-50%) scale(0.9); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+.wish-text {
+  font-size: 1.1rem;
+  color: var(--moon-cream);
+}
+
+
+
+/* Full-screen floating container */
+#floatingPhotosContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* Let clicks pass to button */
+  z-index: 20; /* Sits above background elements */
+  overflow: visible;
+}
+
+.floating-photo {
+  position: absolute;
+  width: 260px; /* Increased size so they stand out clearly */
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(255, 214, 232, 0.5);
+  border: 2px.solid rgba(255, 255, 255, 0.85);
+  opacity: 0;
+  transform: scale(0.8) rotate(0deg);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.floating-photo.show {
+  opacity: 1;
+  transform: scale(1) rotate(var(--rot));
+}
+
+
+/* Scene 7: Gallery */
+
+.gallery-title, /* or whatever class/ID your "TREASURED MEMORIES" heading uses */
+#scene7 h1 {
+  font-family: 'Cinzel', 'Georgia', serif; /* Change this to your preferred font */
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.gallery-grid {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.memory-card {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.memory-card img {
+  width: 200px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.memory-caption {
+  font-size: 0.85rem;
+  margin-top: 8px;
+  color: var(--lavender-light);
+}
+
+
+/* Memory Cards Container */
+.memory-grid {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  margin: 25px 0;
+}
+
+/* Individual Memory Card */
+.memory-card {
+  position: relative;
+  width: 220px;
+  height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 214, 232, 0.3);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.memory-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 12px 35px rgba(255, 232, 140, 0.3);
+}
+
+/* Card Image */
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.memory-card:hover .card-img {
+  transform: scale(1.1); /* Subtle zoom effect on hover */
+}
+
+/* Hover Message Overlay */
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 12, 28, 0.85); /* Semi-transparent dark background */
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 2;
+}
+
+.memory-card:hover .card-overlay {
+  opacity: 1; /* Reveals message on hover */
+}
+
+.overlay-msg {
+  color: #ffe88c;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.5;
+  text-shadow: 0 0 10px rgba(255, 232, 140, 0.4);
+}
+
+/* Bottom Label (First Chapter, etc.) */
+.card-label {
+  position: absolute;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f3e8ff;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  z-index: 1;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.3s ease;
+}
+
+.memory-card:hover .card-label {
+  opacity: 0; /* Hides bottom label so message text is clear */
+}
+
+/* 3D Carousel Stage */
+.carousel-stage {
+  width: 100%;
+  height: 420px;
+  perspective: 1000px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0;
+  user-select: none;
+}
+
+/* Rotating Carousel Ring */
+.carousel-ring {
+  position: relative;
+  width: 200px;
+  height: 300px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+  cursor: grab;
+}
+
+.carousel-ring:active {
+  cursor: grabbing;
+}
+
+/* 6 Carousel Cards (60 deg apart) */
+.carousel-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200px;
+  height: 300px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 214, 232, 0.35);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 232, 140, 0.2);
+  transform: rotateY(calc(var(--i) * 60deg)) translateZ(320px);
+  background: #120c1c;
+}
+
+/* Card Image */
+.carousel-card .card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hover Overlay Message */
+.carousel-card .card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 12, 28, 0.88);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 2;
+}
+
+.carousel-card:hover .card-overlay {
+  opacity: 1;
+}
+
+.overlay-msg {
+  color: #ffe88c;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  text-align: center;
+  line-height: 1.4;
+  text-shadow: 0 0 10px rgba(255, 232, 140, 0.4);
+}
+
+/* Bottom Label */
+.card-label {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f3e8ff;
+  font-family: 'Cinzel', 'Georgia', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  z-index: 1;
+  pointer-events: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.3s ease;
+}
+
+.carousel-card:hover .card-label {
+  opacity: 0;
+}
+/* Scene 8: Love Letter */
+.letter-paper {
+  max-width: 600px;
+  text-align: left;
+}
+
+.letter-heading {
+  font-family: var(--font-formal);
+  font-size: 1.8rem;
+  color: var(--soft-gold);
+}
+
+.letter-content {
+  font-family: var(--font-formal);
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin: 15px 0;
+  min-height: 120px;
+  color: var(--moon-cream);
+}
+
+.letter-signature {
+  font-family: var(--font-cursive);
+  font-size: 1.8rem;
+  color: var(--pastel-pink);
+  text-align: right;
+}
+
+/* Scene 8.5 - Dedicated Video Screen */
+#scene8_5 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-container {
+  width: 90vw;
+  max-width: 750px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 35px rgba(255, 232, 140, 0.3);
+  border: 1px solid rgba(255, 214, 232, 0.3);
+}
+
+#tomoeVideo {
+  width: 100%;
+  max-height: 60vh;
+  display: block;
+  object-fit: cover;
+}
+
+/* Scene 9 - Dedicated Ending Card Screen */
+#scene9 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#scene9 .ending-card {
+  position: relative;
+  z-index: 10;
+}
+
+
+/* Ending Screen Typography */
+#scene9 .ending-title {
+  font-family: 'Cinzel', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffe88c; /* Warm golden glow */
+  text-shadow: 0 0 15px rgba(255, 232, 140, 0.5);
+  margin-bottom: 20px;
+}
+
+#scene9 .ending-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: #f3e8ff;
+  text-shadow: 0 0 10px rgba(243, 232, 255, 0.4);
+  margin-bottom: 30px;
+}
+
+#endingCard .ending-body {
+  color: #fff6fb;
+  text-shadow: 0 0 8px rgba(255, 182, 193, 0.8), 0 0 15px rgba(255, 105, 180, 0.5);
+}
